@@ -14,10 +14,9 @@
       <a class="brand" href="#home" aria-label="STREAMFLIX home">STREAM<span>FLIX</span></a>
       <div class="nav-links">
         <a href="#home" aria-current="page">Home</a>
-        <a href="#trending">Trending</a>
-        <a href="#action">Action</a>
-        <a href="#sci-fi">Sci-Fi</a>
-        <a href="#my-list">My List</a>
+        <a href="#about">About</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
       </div>
       <div class="nav-tools">
         <form class="search-form" role="search" action="#trending">
@@ -27,7 +26,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
           </button>
         </form>
-        <a class="account-link" href="#footer">Account <span class="account-mark" aria-hidden="true">A</span></a>
+        <a class="header-contact" href="#support-modal" data-support-open>Contact support</a>
       </div>
     </nav>
   </header>
@@ -47,21 +46,38 @@
         </div>
         <p class="hero-description">When the world's defense network goes dark, one analyst discovers the signal came from inside. With a city on the edge and time running out, trust is the most dangerous thing of all.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#trending">
+          <a class="button button-primary" href="#title-details" data-hero-play>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"></path></svg>
             Play Now
           </a>
-          <a class="button button-secondary" href="#my-list">
+          <a class="button button-secondary" href="#my-list" data-hero-list-toggle>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            Add to My List
+            <span>Add to My List</span>
           </a>
         </div>
         <p class="hero-caption">A new original film <span>·</span> Available now</p>
       </div>
-      <div class="hero-index" aria-hidden="true"><span>01</span> / 04</div>
+      <div class="hero-controls" aria-label="Featured titles">
+        <button class="hero-arrow" type="button" data-hero-previous aria-label="Previous featured title">←</button>
+        <span class="hero-index" aria-live="polite"><span data-hero-count>01</span> / 04</span>
+        <button class="hero-arrow" type="button" data-hero-next aria-label="Next featured title">→</button>
+      </div>
     </section>
 
+    <div class="genre-filter" role="group" aria-label="Filter titles by genre">
+      <span class="filter-label">Explore by genre</span>
+      <div class="filter-options">
+        <button type="button" class="filter-option is-active" data-genre-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-option" data-genre-filter="action" aria-pressed="false">Action</button>
+        <button type="button" class="filter-option" data-genre-filter="sci-fi" aria-pressed="false">Sci-Fi</button>
+        <button type="button" class="filter-option" data-genre-filter="thriller" aria-pressed="false">Thriller</button>
+        <button type="button" class="filter-option" data-genre-filter="drama" aria-pressed="false">Drama</button>
+        <button type="button" class="filter-option" data-genre-filter="mystery" aria-pressed="false">Mystery</button>
+      </div>
+    </div>
+
     <div class="catalog">
+      <p class="no-results" role="status" hidden>No matching titles found</p>
       <section class="content-section" id="trending" aria-labelledby="trending-title">
         <div class="section-heading">
           <div><p class="section-kicker">WHAT EVERYONE'S WATCHING</p><h2 id="trending-title">Trending Now</h2></div>
@@ -169,28 +185,8 @@
           <div><p class="section-kicker">SAVED FOR LATER</p><h2 id="my-list-title">My List</h2></div>
           <a class="view-all" href="#my-list">Manage list <span aria-hidden="true">→</span></a>
         </div>
-        <div class="poster-grid">
-          <article class="poster-card">
-            <a class="poster-art art-wild" href="#my-list" aria-label="View Wild Meridian"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">▶</span></a>
-            <div class="poster-info"><div><h3>Wild Meridian</h3><p>Adventure · 2h 04m</p></div><span class="poster-meta">4K</span></div>
-          </article>
-          <article class="poster-card">
-            <a class="poster-art art-city" href="#my-list" aria-label="View Glass City"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">▶</span></a>
-            <div class="poster-info"><div><h3>Glass City</h3><p>Crime · 6 Episodes</p></div><span class="poster-meta">S2</span></div>
-          </article>
-          <article class="poster-card">
-            <a class="poster-art art-ember" href="#my-list" aria-label="View The Ember Line"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">▶</span></a>
-            <div class="poster-info"><div><h3>The Ember Line</h3><p>Drama · 8 Episodes</p></div><span class="poster-meta">S1</span></div>
-          </article>
-          <article class="poster-card">
-            <a class="poster-art art-last-orbit" href="#my-list" aria-label="View Last Orbit"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">▶</span></a>
-            <div class="poster-info"><div><h3>Last Orbit</h3><p>Sci-Fi · 1h 48m</p></div><span class="poster-meta">4K</span></div>
-          </article>
-          <article class="poster-card">
-            <a class="poster-art art-deep" href="#my-list" aria-label="View Below Zero"><img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="" loading="lazy"><span class="poster-play" aria-hidden="true">▶</span></a>
-            <div class="poster-info"><div><h3>Below Zero</h3><p>Thriller · 1h 52m</p></div><span class="poster-meta">4K</span></div>
-          </article>
-        </div>
+        <div class="poster-grid" data-my-list-grid></div>
+        <p class="list-empty">Your list is empty. Add titles to keep them close.</p>
       </section>
     </div>
   </main>
@@ -199,18 +195,57 @@
     <div class="footer-top">
       <a class="brand footer-brand" href="#home">STREAM<span>FLIX</span></a>
       <p>Stories worth staying up for.</p>
-      <a class="support-link" href="mailto:support@streamflix.example">Need help? <span>Contact support</span></a>
+      <a class="support-link" id="contact" href="#support-modal" data-support-open>Need help? <span>Contact support</span></a>
     </div>
     <div class="footer-links">
       <div><h2>Explore</h2><a href="#trending">Trending</a><a href="#action">Action</a><a href="#sci-fi">Sci-Fi</a></div>
       <div><h2>Your account</h2><a href="#footer">My profile</a><a href="#my-list">My List</a><a href="#footer">Plans &amp; pricing</a></div>
-      <div><h2>About</h2><a href="#footer">About STREAMFLIX</a><a href="#footer">Careers</a><a href="#footer">Press</a></div>
-      <div><h2>Help</h2><a href="#footer">Help center</a><a href="#footer">Terms of use</a><a href="#footer">Privacy</a></div>
+      <div id="about"><h2>About</h2><a href="#footer">About STREAMFLIX</a><a href="#footer">Careers</a><a href="#footer">Press</a></div>
+      <div id="support"><h2>Help</h2><a href="#footer">Help center</a><a href="#footer">Terms of use</a><a href="#footer">Privacy</a></div>
     </div>
     <div class="footer-bottom">
       <span>© 2025 STREAMFLIX. All rights reserved.</span>
       <span class="footer-note">Made for the moments between midnight and morning.</span>
     </div>
   </footer>
+  <div class="modal-backdrop" id="title-details" hidden>
+    <section class="details-modal" role="dialog" aria-modal="true" aria-labelledby="details-title">
+      <button class="modal-close" type="button" data-modal-close aria-label="Close title details">×</button>
+      <div class="mock-player" data-player-state="paused">
+        <span class="player-status" data-player-status aria-live="polite">Preview ready</span>
+        <button class="player-toggle" type="button" data-player-toggle aria-pressed="false">Play</button>
+      </div>
+      <div class="details-copy">
+        <p class="section-kicker">STREAMFLIX TITLE</p>
+        <h2 id="details-title" data-details-title></h2>
+        <div class="details-meta">
+          <span data-details-year></span>
+          <span data-details-rating></span>
+          <span data-details-duration></span>
+        </div>
+        <p class="details-synopsis" data-details-synopsis></p>
+        <button class="button button-primary details-list-toggle" type="button" data-details-list-toggle>Add to My List</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="support-modal" hidden>
+    <section class="support-modal" role="dialog" aria-modal="true" aria-labelledby="support-title">
+      <button class="modal-close" type="button" data-modal-close aria-label="Close contact form">×</button>
+      <p class="section-kicker">WE'RE HERE TO HELP</p>
+      <h2 id="support-title">Contact support</h2>
+      <form class="support-form" data-support-form>
+        <label for="support-name">Name</label>
+        <input id="support-name" name="name" autocomplete="name" required>
+        <label for="support-email">Email</label>
+        <input id="support-email" name="email" type="email" autocomplete="email" required>
+        <label for="support-message">Message</label>
+        <textarea id="support-message" name="message" rows="4" required></textarea>
+        <button class="button button-primary" type="submit">Send message</button>
+      </form>
+      <p class="support-confirmation" role="status" data-support-confirmation tabindex="-1" hidden></p>
+    </section>
+  </div>
+  <script src="app.js" defer></script>
 </body>
 </html>
